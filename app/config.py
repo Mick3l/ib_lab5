@@ -2,6 +2,7 @@ import os
 
 DEBUG = os.environ.get('DEBUG', 'False')
 SECRET_KEY = os.environ.get('SECRET_KEY', 'ooops,algo errado!')
+APP_HOST = os.environ.get('APP_HOST', '127.0.0.1')
 
 MYSQL_ENDPOINT = os.environ.get('MYSQL_ENDPOINT')
 MYSQL_PASSWORD = os.environ.get('MYSQL_PASSWORD')

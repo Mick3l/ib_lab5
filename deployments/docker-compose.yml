@@ -11,6 +11,7 @@ services:
       - "../app/:/app"
     environment:
       SECRET_KEY: secretkey
+      APP_HOST: 0.0.0.0
       MYSQL_ENDPOINT: mysqldb-a7
       MYSQL_PASSWORD: pass
       MYSQL_USER: user
@@ -33,6 +34,12 @@ services:
       MYSQL_DATABASE: a7db 
       MYSQL_USER: user
       MYSQL_PASSWORD: pass
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /run/mysqld
     networks:
       - a7_net
     volumes:
